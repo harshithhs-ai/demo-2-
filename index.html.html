@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Datamites - Your Success Journey Starts Here!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Gradient Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(-45deg, #FF6B6B, #4ECDC4, #45B7D1, #FFA07A, #98D8C8, #F7DC6F);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            z-index: 0;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Shapes */
+        .shape {
+            position: fixed;
+            opacity: 0.1;
+            animation: float 20s infinite ease-in-out;
+            z-index: 1;
+        }
+
+        .shape-1 {
+            top: 20%;
+            left: 10%;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #FF6B6B, #4ECDC4);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        }
+
+        .shape-2 {
+            top: 60%;
+            right: 15%;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #FFA07A, #F7DC6F);
+            border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+            animation-delay: -5s;
+        }
+
+        .shape-3 {
+            bottom: 20%;
+            left: 15%;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #98D8C8, #45B7D1);
+            border-radius: 40% 60% 60% 40% / 60% 30% 70% 40%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-30px) rotate(120deg); }
+            66% { transform: translateY(30px) rotate(240deg); }
+        }
+
+        /* Loading Screen */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 50%, #FFA07A 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s, visibility 0.8s;
+        }
+
+        #loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: conic-gradient(#FF6B6B 0deg, #4ECDC4 90deg, #FFA07A 180deg, #F7DC6F 270deg, #FF6B6B 360deg);
+            animation: spin 2s linear infinite;
+            position: relative;
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.5);
+        }
+
+        .loader::before {
+            content: '🎯';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3em;
+            background: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            margin-top: 30px;
+            color: white;
+            font-size: 1.8em;
+            font-weight: 800;
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.3);
+            letter-spacing: 3px;
+        }
+
+        .loading-subtext {
+            margin-top: 10px;
+            color: rgba(255,255,255,0.95);
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        /* Main Container */
+        .main-wrapper {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 1000px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 33%, #FFA07A 66%, #F7DC6F 100%);
+            background-size: 300% 300%;
+            animation: gradientShift 8s ease infinite;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: movePattern 20s linear infinite;
+        }
+
+        @keyframes movePattern {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(30px, 30px) rotate(360deg); }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 15px rgba(0,0,0,0.3);
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .header p {
+            font-size: 1.3em;
+            font-weight: 600;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .emoji-celebration {
+            font-size: 2em;
+            margin-top: 10px;
+        }
+
+        /* Content */
+        .content {
+            padding: 30px 20px;
+            background: linear-gradient(to bottom, #ffffff, #f8f9fa);
+        }
+
+        .section {
+            display: none;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            font-size: 2em;
+            background: linear-gradient(135deg, #FF6B6B, #4ECDC4, #FFA07A);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .duration-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #FF6B6B, #FFA07A);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 700;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Cards */
+        .phase-card {
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.1), rgba(255, 160, 122, 0.1));
+            border-left: 5px solid #4ECDC4;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .phase-card:hover {
+            transform: translateX(10px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(78, 205, 196, 0.3);
+        }
+
+        .phase-card.orange {
+            background: linear-gradient(135deg, rgba(255, 160, 122, 0.1), rgba(247, 220, 111, 0.1));
+            border-left-color: #FFA07A;
+        }
+
+        .phase-card.orange:hover {
+            box-shadow: 0 10px 25px rgba(255, 160, 122, 0.3);
+        }
+
+        .phase-card.purple {
+            background: linear-gradient(135deg, rgba(155, 89, 182, 0.1), rgba(142, 68, 173, 0.1));
+            border-left-color: #9B59B6;
+        }
+
+        .phase-card.purple:hover {
+            box-shadow: 0 10px 25px rgba(155, 89, 182, 0.3);
+        }
+
+        .phase-card h3 {
+            color: #2C3E50;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            font-weight: 700;
+        }
+
+        .phase-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .phase-card li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #34495E;
+            font-weight: 500;
+        }
+
+        .phase-card li:before {
+            content: "✨";
+            position: absolute;
+            left: 0;
+            font-size: 1.2em;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #FF6B6B, #FFA07A);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .stat-box:nth-child(2) {
+            background: linear-gradient(135deg, #4ECDC4, #45B7D1);
+            box-shadow: 0 5px 20px rgba(78, 205, 196, 0.3);
+        }
+
+        .stat-box:nth-child(3) {
+            background: linear-gradient(135deg, #FFA07A, #F7DC6F);
+            box-shadow: 0 5px 20px rgba(255, 160, 122, 0.3);
+        }
+
+        .stat-box:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            font-weight: 600;
+            opacity: 0.95;
+        }
+
+        /* Project Boxes */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .project-box {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .project-box:nth-child(2) {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .project-box:nth-child(3) {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .project-box:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .project-box h4 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .project-box p {
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        /* Highlight */
+        .highlight {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.2), rgba(255, 152, 0, 0.2));
+            border-left: 5px solid #FFC107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.2);
+        }
+
+        .highlight strong {
+            color: #E67E22;
+            font-size: 1.1em;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        button {
+            width: 100%;
+            background: linear-gradient(135deg, #FF6B6B, #FFA07A);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        button.secondary {
+            background: linear-gradient(135deg, #4ECDC4, #45B7D1);
+            box-shadow: 0 5px 15px rgba(78, 205, 196, 0.3);
+        }
+
+        button.secondary:hover {
+            box-shadow: 0 8px 20px rgba(78, 205, 196, 0.4);
+        }
+
+        button.tertiary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        button.tertiary:hover {
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            margin: 30px 0;
+        }
+
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #FF6B6B, #4ECDC4, #FFA07A, #F7DC6F);
+            border-radius: 5px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(10px);
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -31px;
+            top: 5px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FF6B6B, #4ECDC4);
+            border: 3px solid white;
+            box-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
+        }
+
+        .timeline-item h4 {
+            color: #2C3E50;
+            font-size: 1.2em;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .timeline-item p {
+            color: #7F8C8D;
+            font-weight: 500;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .header { padding: 30px 15px; }
+            .header h1 { font-size: 1.8em; margin-bottom: 8px; }
+            .header p { font-size: 1em; }
+            h2 { font-size: 1.5em; margin-bottom: 15px; }
+            .content { padding: 20px 15px; }
+            button { padding: 12px 20px; font-size: 0.9em; }
+            .button-group { gap: 8px; margin-top: 20px; }
+            .stats { gap: 10px; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+            .stat-box { padding: 15px; }
+            .stat-number { font-size: 2em; }
+            .stat-label { font-size: 0.8em; }
+            .project-grid { grid-template-columns: 1fr; gap: 12px; }
+            .project-box { padding: 20px; }
+            .project-box h4 { font-size: 2.5em; }
+            .phase-card { padding: 15px; margin: 15px 0; }
+            .phase-card h3 { font-size: 1.2em; }
+            .phase-card li { font-size: 0.9em; padding: 6px 0; padding-left: 25px; }
+            .duration-badge { padding: 8px 20px; font-size: 0.85em; }
+            .timeline { padding-left: 30px; margin: 20px 0; }
+            .timeline-item { margin-bottom: 20px; }
+            .timeline-item h4 { font-size: 1em; }
+            .timeline-item p { font-size: 0.85em; }
+            .highlight { padding: 15px; margin: 15px 0; font-size: 0.9em; }
+            .shape { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg"></div>
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+
+    <div id="loading-screen">
+        <div class="loader"></div>
+        <div class="loading-text">DATAMITES</div>
+        <div class="loading-subtext">Loading Your Future...</div>
+    </div>
+
+    <div class="main-wrapper">
+        <div class="container">
+            <div class="header">
+                <div class="header-content">
+                    <h1>🚀 DATAMITES</h1>
+                    <p>Transform Your Career in Just 8 Months!</p>
+                    <div class="emoji-celebration">🎯 💡 ⭐ 🏆</div>
+                </div>
+            </div>
+
+            <div class="content">
+                <!-- Section 1 -->
+                <div class="section active" id="section-1">
+                    <h2>🌟 Welcome to Your SUCCESS Journey!</h2>
+                    <div class="duration-badge">⏱️ 8 MONTHS TO SUCCESS</div>
+                    
+                    <p style="text-align: center; font-size: 1.1em; color: #2C3E50; margin: 20px 0; font-weight: 600; line-height: 1.7;">
+                        Ready to become a <strong style="color: #FF6B6B;">Data Science Professional?</strong><br>
+                        We will take you from <strong style="color: #4ECDC4;">ZERO to HERO</strong> in 2 powerful phases!
+                    </p>
+
+                    <div class="stats">
+                        <div class="stat-box">
+                            <div class="stat-number">20</div>
+                            <div class="stat-label">Hours Per Week</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">12+</div>
+                            <div class="stat-label">Live Projects</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">2500+</div>
+                            <div class="stat-label">Job Partners</div>
+                        </div>
+                    </div>
+
+                    <div class="highlight">
+                        <strong>🎯 ZERO Experience Needed!</strong><br>
+                        We teach EVERYTHING from basics to advanced! No coding knowledge required to start!
+                    </div>
+
+                    <div class="button-group">
+                        <button onclick="showSection(2)"><span>📚 START: Phase 1 Training</span></button>
+                        <button class="secondary" onclick="showSection(4)"><span>💼 EXPLORE: Phase 2 Projects</span></button>
+                        <button class="tertiary" onclick="showSection(3)"><span>📖 VIEW: Full Course Details</span></button>
+                    </div>
+                </div>
+
+                <!-- More sections follow the same pattern - I'll include section 2 as example -->
+                <div class="section" id="section-2">
+                    <h2>📚 PHASE 1: Build Your Foundation</h2>
+                    <div class="duration-badge">⏱️ First 4 Months</div>
+
+                    <div class="phase-card">
+                        <h3>🎯 Your Weekly Training</h3>
+                        <ul>
+                            <li>8 Hours: Theory Classes with Expert Teachers</li>
+                            <li>12 Hours: Hands-on Practice with Real Tools</li>
+                            <li>Total 20 Hours: Complete Learning Every Week</li>
+                        </ul>
+                    </div>
+
+                    <div class="phase-card orange">
+                        <h3>✨ What You Will Learn</h3>
+                        <ul>
+                            <li>Python Programming - From Zero to Advanced</li>
+                            <li>Data Analysis - Find Insights from Numbers</li>
+                            <li>Machine Learning - Make Smart Predictions</li>
+                            <li>Real Projects - Build Your Own Applications</li>
+                            <li>Industry Tools - Used by Top Companies</li>
+                        </ul>
+                    </div>
+
+                    <div class="highlight">
+                        <strong>🏆 IABAC Certified Course!</strong><br>
+                        International certification recognized by companies worldwide!
+                    </div>
+
+                    <div class="button-group">
+                        <button onclick="showSection(3)"><span>📥 DOWNLOAD Full Syllabus</span></button>
+                        <button class="secondary" onclick="showSection(4)"><span>➡️ NEXT: See Phase 2</span></button>
+                        <button class="tertiary" onclick="showSection(1)"><span>⬅️ Back to Start</span></button>
+                    </div>
+                </div>
+
+                <!-- Section 3: Syllabus -->
+                <div class="section" id="section-3">
+                    <h2>📖 Complete Course Syllabus</h2>
+                    
+                    <p style="text-align: center; font-size: 1.05em; color: #2C3E50; margin: 20px 0; font-weight: 600;">
+                        Our syllabus follows <strong style="color: #FF6B6B;">IABAC International Standards</strong><br>
+                        Designed by Industry Experts for Maximum Job Success!
+                    </p>
+
+                    <div class="project-grid">
+                        <div class="project-box">
+                            <h4>🐍</h4>
+                            <p>Python & Data Science</p>
+                        </div>
+                        <div class="project-box">
+                            <h4>🤖</h4>
+                            <p>Machine Learning & AI</p>
+                        </div>
+                        <div class="project-box">
+                            <h4>📊</h4>
+                            <p>Data Visualization</p>
+                        </div>
+                    </div>
+
+                    <div class="phase-card purple">
+                        <h3>🌟 Why Our Course is Special</h3>
+                        <ul>
+                            <li>Start from Complete Basics - No Experience Needed</li>
+                            <li>Learn Latest Tools Used in Big Companies</li>
+                            <li>Weekly Assignments to Practice</li>
+                            <li>Real Business Problems to Solve</li>
+                            <li>Certificate Recognized Worldwide</li>
+                        </ul>
+                    </div>
+
+                    <div class="button-group">
+                        <button onclick="alert('📥 Syllabus download will start! Check your downloads folder.')"><span>📥 DOWNLOAD PDF Now</span></button>
+                        <button class="secondary" onclick="showSection(4)"><span>➡️ Continue to Phase 2</span></button>
+                        <button class="tertiary" onclick="showSection(1)"><span>🏠 Back to Home</span></button>
+                    </div>
+                </div>
+
+                <!-- Section 4: Phase 2 -->
+                <div class="section" id="section-4">
+                    <h2>💼 PHASE 2: Build Your Career</h2>
+                    <div class="duration-badge">⏱️ Months 5 to 8</div>
+
+                    <p style="text-align: center; font-size: 1.05em; color: #2C3E50; margin: 20px 0; font-weight: 600;">
+                        Now build your <strong style="color: #FF6B6B;">Project Portfolio</strong> - Your Proof of Skills!<br>
+                        Employers will be IMPRESSED when they see your work! 🎨
+                    </p>
+
+                    <div class="highlight">
+                        <strong>🎯 Why Projects Matter?</strong><br>
+                        In interviews, companies want to SEE what you can do! Your projects are your SUPERPOWER that proves you're ready to work!
+                    </div>
+
+                    <div class="project-grid">
+                        <div class="project-box">
+                            <h4>12+</h4>
+                            <p>Complete Projects</p>
+                        </div>
+                        <div class="project-box">
+                            <h4>2</h4>
+                            <p>Live Industry Work</p>
+                        </div>
+                        <div class="project-box">
+                            <h4>8</h4>
+                            <p>Months Experience</p>
+                        </div>
+                    </div>
+
+                    <div class="phase-card">
+                        <h3>💡 Your Project Portfolio Power</h3>
+                        <ul>
+                            <li><strong>Project 1:</strong> Use 4 different tools + solve real problem</li>
+                            <li><strong>Project 2:</strong> Use 4 NEW tools + different approach</li>
+                            <li><strong>Project 3:</strong> Use another 4 tools + creative solution</li>
+                        </ul>
+                        <p style="margin-top: 15px; color: #E67E22; font-weight: 700; font-size: 1.1em;">
+                            💬 Interviewer thinks: "WOW! This person knows 12 tools and can solve anything!"
+                        </p>
+                    </div>
+
+                    <div class="button-group">
+                        <button onclick="showSection(5)"><span>🤝 Rubixe AI Partnership</span></button>
+                        <button class="secondary" onclick="showSection(6)"><span>🎓 Experience Certificate Benefits</span></button>
+                        <button class="tertiary" onclick="showSection(1)"><span>⬅️ Back</span></button>
+                    </div>
+                </div>
+
+                <!-- Section 5: Rubixe -->
+                <div class="section" id="section-5">
+                    <h2>🤝 Partner with Real Company: Rubixe AI</h2>
+
+                    <p style="text-align: center; font-size: 1.05em; color: #2C3E50; margin: 20px 0; font-weight: 600;">
+                        Work with <strong style="color: #FF6B6B;">Real AI Company</strong> and get genuine industry experience!
+                    </p>
+
+                    <div class="phase-card orange">
+                        <h3>🎁 What Rubixe Gives You</h3>
+                        <ul>
+                            <li>12+ Real-World Projects to Build</li>
+                            <li>2 Live Projects with Actual Business Impact</li>
+                            <li>Official 8-Month Experience Letter</li>
+                            <li>Company Name on Your Resume</li>
+                            <li>Professional Project Documentation</li>
+                            <li>Work Experience Certificate</li>
+                        </ul>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat-box">
+                            <div class="stat-number">✓</div>
+                            <div class="stat-label">Real Company</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">✓</div>
+                            <div class="stat-label">Real Projects</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">✓</div>
+                            <div class="stat-label">Real Certificate</div>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button onclick="showSection(6)"><span>❓ Why Experience Letter is Important?</span></button>
+                        <button class="secondary" onclick="showSection(7)"><span>➡️ See Job Placement Support</span></button>
+                        <button class="tertiary" onclick="showSection(4)"><span>⬅️ Back</span></button>
+                    </div>
+                </div>
+
+                <!-- Section 6: Experience Letter -->
+                <div class="section" id="section-6">
+                    <h2>🎓 Power of Experience Certificate</h2>
+
+                    <div class="highlight" style="background: linear-gradient(135deg, rgba(231, 76, 60, 0.15), rgba(230, 126, 34, 0.15)); border-left-color: #E74C3C;">
+                        <strong style="color: #C0392B;">⚠️ The Fresh Graduate Problem:</strong><br><br>
+                        <span style="font-size: 1.1em; color: #2C3E50;">"Sorry, we need someone with EXPERIENCE"</span><br><br>
+                        <span style="color: #7F8C8D;">But how to get experience if you're starting fresh? 🤔</span>
+                    </div>
+
+                    <div class="phase-card">
+                        <h3>✨ The Solution: Experience Letter!</h3>
+                        <p style="margin-bottom: 20px; font-size: 1.05em; color: #2C3E50; font-weight: 600;">
+                            When you show an <strong style="color: #E67E22;">Experience Letter</strong>, everything changes!
+                        </p>
+                        <p style="font-size: 1.1em; font-weight: 700; color: #27AE60; line-height: 1.8;">
+                            🎯 BEFORE: "Just another fresher"<br>
+                            ✨ AFTER: "Candidate with 8 months industry experience!"
+                        </p>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat-box">
+                            <div class="stat-number">✓</div>
+                            <div class="stat-label">Company Name on Resume</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">✓</div>
+                            <div class="stat-label">Instant Trust</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">✓</div>
+                            <div class="stat-label">Beat Competition</div>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button onclick="showSection(7)"><span>🎯 See Full Job Support</span></button>
+                        <button class="tertiary" onclick="showSection(5)"><span>⬅️ Back</span></button>
+                    </div>
+                </div>
+
+                <!-- Section 7: Placement Support -->
+                <div class="section" id="section-7">
+                    <h2>💼 Complete Job Placement Support</h2>
+
+                    <p style="text-align: center; font-size: 1.05em; color: #2C3E50; margin: 20px 0; font-weight: 600;">
+                        From <strong style="color: #FF6B6B;">Month 5</strong>, our Placement Team works ONLY for YOUR success! 🚀
+                    </p>
+
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <h4>📅 Month 5: Team Joins You</h4>
+                            <p>Dedicated placement experts start working on your job search</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>📝 Professional Resume</h4>
+                            <p>Create powerful resume that gets interview calls</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>💼 LinkedIn Profile</h4>
+                            <p>Optimize your profile so recruiters find YOU</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>🎤 Interview Practice</h4>
+                            <p>Mock interviews until you're 100% confident</p>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button onclick="showSection(8)"><span>🎉 See Our BIG Network!</span></button>
+                        <button class="tertiary" onclick="showSection(6)"><span>⬅️ Back</span></button>
+                    </div>
+                </div>
+
+                <!-- Section 8: Hiring Partners -->
+                <div class="section" id="section-8">
+                    <h2>🎉 Our MASSIVE Network!</h2>
+
+                    <div class="project-box" style="margin: 30px 0; padding: 40px;">
+                        <h4 style="font-size: 4em;">2500+</h4>
+                        <p style="font-size: 1.5em;">Companies Ready to Hire YOU!</p>
+                    </div>
+
+                    <p style="text-align: center; font-size: 1.3em; color: #E67E22; margin: 30px 0; font-weight: 800;">
+                        WOW! That's HUGE! 🚀✨
+                    </p>
+
+                    <div class="phase-card purple">
+                        <h3>🎯 Months 5-6: Your Job Hunt Begins</h3>
+                        <ul>
+                            <li>Placement team prepares everything for you</li>
+                            <li>You build 3-4 amazing projects</li>
+                            <li>Your resume goes to 2500+ companies</li>
+                            <li>We schedule interviews for you</li>
+                            <li>Support continues until you GET THE JOB!</li>
+                        </ul>
+                    </div>
+
+                    <div class="highlight" style="background: linear-gradient(135deg, rgba(46, 204, 113, 0.15), rgba(39, 174, 96, 0.15)); border-left-color: #27AE60;">
+                        <strong style="color: #27AE60;">🎓 Your Success Formula:</strong><br><br>
+                        <span style="font-size: 1.05em; color: #2C3E50; font-weight: 600;">
+                        12+ Projects + Great Resume + Experience Letter + 2500+ Companies = 
+                        <strong style="color: #E67E22;">YOUR DREAM JOB!</strong>
+                        </span>
+                    </div>
+
+                    <div class="button-group">
+                        <button onclick="showSection(9)"><span>🎯 Final Step: Interviews!</span></button>
+                        <button class="tertiary" onclick="showSection(1)"><span>🏠 Back to Start</span></button>
+                    </div>
+                </div>
+
+                <!-- Section 9: Final Success -->
+                <div class="section" id="section-9">
+                    <h2>🎯 Your Interview Success Story</h2>
+
+                    <p style="text-align: center; font-size: 1.05em; color: #2C3E50; margin: 20px 0; font-weight: 600;">
+                        With <strong style="color: #FF6B6B;">2500+ partner companies</strong> and our complete support,<br>
+                        you'll get MULTIPLE interview opportunities! 🎉
+                    </p>
+
+                    <div class="phase-card orange">
+                        <h3>📊 What Makes You Successful?</h3>
+                        <ul>
+                            <li>Your 12+ impressive project portfolio</li>
+                            <li>Strong performance in practice interviews</li>
+                            <li>Professional resume and LinkedIn profile</li>
+                            <li>8-month experience letter from Rubixe AI</li>
+                            <li>Complete training in latest tools</li>
+                            <li>Confidence from real project work</li>
+                        </ul>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat-box">
+                            <div class="stat-number">∞</div>
+                            <div class="stat-label">Interview Chances</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Support Given</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">2500+</div>
+                            <div class="stat-label">Companies</div>
+                        </div>
+                    </div>
+
+                    <div class="highlight" style="background: linear-gradient(135deg, rgba(52, 152, 219, 0.15), rgba(41, 128, 185, 0.15)); border-left-color: #3498DB;">
+                        <strong style="color: #2980B9;">🎓 Your 8-Month Transformation:</strong><br><br>
+                        <span style="font-size: 1.05em; color: #2C3E50; font-weight: 600; line-height: 1.8;">
+                        ✅ Complete Beginner → <strong style="color: #27AE60;">Industry-Ready Professional</strong><br>
+                        ✅ Zero Projects → <strong style="color: #27AE60;">12+ Amazing Projects</strong><br>
+                        ✅ No Experience → <strong style="color: #27AE60;">8-Month Certificate</strong><br>
+                        ✅ Job Seeker → <strong style="color: #27AE60;">Interview-Ready Candidate!</strong>
+                        </span>
+                    </div>
+
+                    <div class="button-group">
+                        <button onclick="showSection(1)"><span>🔄 See Full Journey Again</span></button>
+                        <button class="secondary" onclick="alert('🎉 CONGRATULATIONS! Ready to start your journey?\n\nOur team will contact you soon with enrollment details!\n\nYour future starts TODAY! 🚀')"><span>✨ ENROLL NOW - Start Your Success!</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let loadingScreen = document.getElementById('loading-screen');
+        let progress = 0;
+        let loadingInterval = setInterval(() => {
+            progress += Math.random() * 20;
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(loadingInterval);
+                setTimeout(() => loadingScreen.classList.add('hidden'), 500);
+            }
+        }, 200);
+
+        function showSection(num) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('section-' + num).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
